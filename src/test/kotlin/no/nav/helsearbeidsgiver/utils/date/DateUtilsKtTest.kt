@@ -47,4 +47,30 @@ class DateUtilsKtTest :
                 actualOffsetDateTime.toString() shouldBe expectedOffsetDateTimeFormat
             }
         }
+
+        context(OffsetDateTime::toLocalDateTimeOslo.name) {
+            test("OffsetDateTime konverteres til LocalDateTime med Oslo-tid uten sommertid") {
+                val dato = OffsetDateTime.of(2020, 11, 8, 0, 2, 3, 4, ZoneOffset.UTC)
+
+                val expectedLocalDateTime = LocalDateTime.of(2020, 11, 8, 1, 2, 3, 4)
+                val expectedLocalDateTimeFormat = "2020-11-08T01:02:03.000000004"
+
+                val actualLocalDateTime = dato.toLocalDateTimeOslo()
+
+                actualLocalDateTime shouldBe expectedLocalDateTime
+                actualLocalDateTime.toString() shouldBe expectedLocalDateTimeFormat
+            }
+
+            test("OffsetDateTime konverteres til LocalDateTime med Oslo-tid med sommertid") {
+                val dato = OffsetDateTime.of(2019, 6, 30, 9, 22, 33, 44, ZoneOffset.UTC)
+
+                val expectedLocalDateTime = LocalDateTime.of(2019, 6, 30, 11, 22, 33, 44)
+                val expectedLocalDateTimeFormat = "2019-06-30T11:22:33.000000044"
+
+                val actualLocalDateTime = dato.toLocalDateTimeOslo()
+
+                actualLocalDateTime shouldBe expectedLocalDateTime
+                actualLocalDateTime.toString() shouldBe expectedLocalDateTimeFormat
+            }
+        }
     })

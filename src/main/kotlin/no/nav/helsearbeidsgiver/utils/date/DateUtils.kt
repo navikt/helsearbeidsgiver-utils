@@ -12,3 +12,5 @@ private val zoneIdOslo: ZoneId = ZoneId.of("Europe/Oslo")
 fun LocalDate.tilNorskFormat(): String = format(norskDatoFormat)
 
 fun LocalDateTime.toOffsetDateTimeOslo(): OffsetDateTime = atZone(zoneIdOslo).toOffsetDateTime()
+
+fun OffsetDateTime.toLocalDateTimeOslo(): LocalDateTime = atZoneSameInstant(zoneIdOslo).toLocalDateTime()
